@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Wish</title>
+
+<style>
+    body{
+        background:#111;
+        color:white;
+        text-align:center;
+        font-family:Arial, sans-serif;
+        margin-top:120px;
+    }
+
+    #wishBox{
+        font-size:40px;
+        margin-top:30px;
+        opacity:0;
+        transform:scale(0.5);
+        transition:all 1s ease;
+    }
+
+    .show{
+        opacity:1;
+        transform:scale(1);
+        text-shadow:0 0 20px #ffbb00;
+    }
+
+    .btn{
+        font-size:22px;
+        padding:12px 25px;
+        border:none;
+        border-radius:8px;
+        cursor:pointer;
+        margin:10px;
+    }
+
+    #wishBtn{
+        background:#ff4081;
+        color:white;
+        box-shadow:0 0 15px #ff4081;
+    }
+
+    #againBtn{
+        background:#00e676;
+        color:black;
+        box-shadow:0 0 15px #00e676;
+        display:none;
+    }
+
+    /* Confetti emojis */
+    .boom{
+        font-size:40px;
+        position:fixed;
+        animation: fall 2s linear forwards;
+    }
+
+    @keyframes fall{
+        0%{transform:translateY(-50px) rotate(0deg);}
+        100%{transform:translateY(600px) rotate(360deg); opacity:0;}
+    }
+
+</style>
+</head>
+<body>
+
+<h1>🎉 Click To Get a Birthday Surprise 🎉</h1>
+
+<button class="btn" id="wishBtn" onclick="showWish()">Wish Me!</button>
+<button class="btn" id="againBtn" onclick="resetAll()">Show Again</button>
+
+<div id="wishBox">
+    🎂 Happy Birthday!  
+    <br>✨ Wishing you joy, love & magic! ✨
+</div>
+
+<script>
+function showWish(){
+    document.getElementById("wishBox").classList.add("show");
+
+    document.getElementById("wishBtn").style.display="none";
+    document.getElementById("againBtn").style.display="inline-block";
+
+    // Confetti burst
+    for(let i=0;i<20;i++){
+        let conf = document.createElement("div");
+        conf.classList.add("boom");
+        conf.innerHTML = ["🎉","✨","🎊","💖","⭐"][Math.floor(Math.random()*5)];
+        conf.style.left = Math.random()*window.innerWidth + "px";
+        document.body.appendChild(conf);
+
+        setTimeout(()=>{ conf.remove(); }, 2000);
+    }
+}
+
+function resetAll(){
+    document.getElementById("wishBox").classList.remove("show");
+    document.getElementById("wishBtn").style.display="inline-block";
+    document.getElementById("againBtn").style.display="none";
+}
+</script>
+
+</body>
+</html>
